@@ -1,27 +1,25 @@
-import json
-from importlib.resources import files
+from copy import deepcopy
+
+from .bw_oberstufe import RULES as BW_OBERSTUFE_RULES
+
+_RULESETS = {
+    "bw_oberstufe": BW_OBERSTUFE_RULES,
+}
 
 
 def load_rules(rule_set="bw_oberstufe"):
-    """Lädt ein Regelset für die Kurswahl aus einer JSON-Datei."""
+    """Lädt ein Regelset für die Kurswahl aus Python-Definitionen."""
 
-    resource = files(__package__ or "mexgkurswahl.rules").joinpath(f"{rule_set}.json")
     try:
-        data = resource.read_text(encoding="utf-8")
-    except FileNotFoundError as exc:
+        return deepcopy(_RULESETS[rule_set])
+    except KeyError as exc:
         raise ValueError(f"Regelset '{rule_set}' wurde nicht gefunden.") from exc
-
-    return json.loads(data)
 
 
 def list_available_rules():
-    """Listet alle verfügbaren JSON-Regelsets."""
+    """Listet alle verfügbaren Python-Regelsets."""
 
-    return sorted(
-        file.name.removesuffix(".json")
-        for file in files(__package__ or "mexgkurswahl.rules").iterdir()
-        if file.name.endswith(".json")
-    )
+    return sorted(_RULESETS.keys())
 
 
 __all__ = ["load_rules", "list_available_rules"]
