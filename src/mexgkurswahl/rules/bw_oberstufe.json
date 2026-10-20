@@ -1,0 +1,9 @@
+{
+  "name": "Baden-Württemberg: gymnasiale Oberstufe",
+  "valid_levels": ["LK", "GK"],
+  "minimum_courses": 6,
+  "minimum_lk_count": 2,
+  "maximum_lk_count": 3,
+  "required_lk_subjects": ["Deutsch", "Mathematik"],
+  "mandatory_subjects": ["Deutsch", "Mathematik", "Englisch", "Geschichte", "Religion"]
+}
