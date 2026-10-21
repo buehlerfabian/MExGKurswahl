@@ -30,12 +30,3 @@ class StudentSelection:
     @property
     def subjects(self):
         return [course.subject for course in self.courses]
-
-
-@dataclass
-class ValidationResult:
-    """Ergebnis der Prüflogik für eine Kurswahl."""
-
-    is_valid: bool
-    errors: list = field(default_factory=list)
-    warnings: list = field(default_factory=list)
