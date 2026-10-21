@@ -1,16 +1,13 @@
-from __future__ import annotations
+import sys
+from PySide6.QtWidgets import QApplication
+from .gui import MainWindow
 
-from importlib import import_module
 
-
-def main() -> int:
-    """Application entry point used by `python -m mexgkurswahl`."""
-    try:
-        gui_app = import_module("gui.mexgkurswahl_gui.app")
-    except ImportError:
-        gui_app = import_module("mexgkurswahl_gui.app")
-
-    return gui_app.run()
+def main():
+    app = QApplication(sys.argv)
+    window = MainWindow()
+    window.show()
+    return app.exec()
 
 
 if __name__ == "__main__":
