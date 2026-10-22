@@ -28,11 +28,14 @@ class StudentCourse:
 class StudentSelection:
     """Die Auswahl eines Schülers als Sammlung von Kursen mit Kursanzahl."""
 
-    courses: list[tuple[StudentCourse, int]] = field(default_factory=list)
+    courses: list[tuple[StudentCourse, int, str]] = field(default_factory=list)
 
-    def __init__(self, courses: list[tuple[StudentCourse, int]]):
+    def __init__(self, courses: list[tuple[StudentCourse, int, str]]):
         self.courses = list(courses)
 
     @property
     def subjects(self):
-        return [(course.fach, course.kursart, count) for course, count in self.courses]
+        return [
+            (course.fach, course.kursart, count, exam)
+            for course, count, exam in self.courses
+        ]

@@ -1,5 +1,5 @@
 from .constants import FREMDSPRACHEN, NATURWISSENSCHAFTEN
-from .models import StudentCourse, StudentSelection
+from .models import StudentSelection
 
 
 def check_anzahl_leistungsfaecher(student_selection: StudentSelection):
