@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kurswahlbogen – Tabellen</title>
+  <style>
+    @page { size: A4 landscape; margin: 11mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #111; background: #fff; font: 10px/1.15 Arial, Helvetica, sans-serif; }
+    main { width: 100%; }
+    table { border-collapse: collapse; table-layout: fixed; }
+    .exam { width: 28%; margin-bottom: 8mm; font-size: 10px; }
+    th, td { border: 1px solid #222; padding: 3px 4px; vertical-align: middle; }
+    .exam caption { caption-side: top; text-align: left; font-weight: 700; padding: 0 0 3px; }
+    .exam th { text-align: left; font-weight: 400; }
+    .exam .mark { width: 20%; text-align: center; }
+    .exam .subject { width: 80%; }
+    .main { width: 100%; font-size: 8px; }
+    .main th { font-weight: 600; text-align: center; }
+    .main td { text-align: center; height: 17px; }
+    .main .left { text-align: left; }
+    .main .field { width: 10%; }
+    .main .subject { width: 17%; }
+    .main .req { width: 7%; }
+    .main .count { width: 5%; }
+    .main .examcol { width: 7%; }
+    .main .hours { width: 6%; }
+    .main .term { width: 6%; }
+    .field-name { font-weight: 600; }
+    .subtle { font-size: 7px; }
+    @media screen { body { padding: 14mm; } main { max-width: 270mm; margin: auto; } }
+  </style>
+</head>
+<body>
+<main>
+  <table class="exam" aria-label="Prüfungsfächer">
+    <caption>Prüfungsfächer</caption>
+    <colgroup><col class="mark"><col class="subject"></colgroup>
+    <tbody>
+      <tr><td>(L)</td><th>Deutsch</th></tr>
+      <tr><td>(L)</td><th>Physik</th></tr>
+      <tr><td>(L)</td><th>Sport</th></tr>
+      <tr><td>(B)</td><th>Mathematik</th></tr>
+      <tr><td>(B)</td><th>Geschichte</th></tr>
+    </tbody>
+  </table>
+
+  <table class="main" aria-label="Aufgabenfelder und Kursbelegung">
+    <colgroup>
+      <col class="field"><col class="subject"><col class="req"><col class="count"><col class="examcol"><col class="hours">
+      <col class="term"><col class="term"><col class="term"><col class="term">
+    </colgroup>
+    <thead>
+      <tr>
+        <th rowspan="2">Aufgabenfelder</th>
+        <th rowspan="2">Fächer</th>
+        <th rowspan="2">Belegpflicht</th>
+        <th rowspan="2">Zahl der<br>Halbjahre</th>
+        <th rowspan="2">Prüfung<br>s/m</th>
+        <th colspan="5">Wochenstunden in den Kursen</th>
+      </tr>
+      <tr><th>pro Kurs</th><th>J1.1</th><th>J1.2</th><th>J2.1</th><th>J2.2</th></tr>
+    </thead>
+    <tbody>
+      <tr><td rowspan="12" class="field-name">AF I<br>sprachlich-literarisch-<br>künstlerisch</td><td class="left">Deutsch</td><td>4 Hj.</td><td>4</td><td>5/3</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Englisch</td><td rowspan="9">mind. 1 FS</td><td>4 Hj.</td><td>5/3</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Französisch</td><td></td><td>5/3</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Latein</td><td></td><td>5/3</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Griechisch</td><td>4 Hj.</td><td>5/3</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Russisch</td><td></td><td>5/3</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Spanisch</td><td></td><td>5/3</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Italienisch</td><td></td><td>5/3</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Portugiesisch</td><td></td><td>5/3</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Bildende Kunst</td><td>4 Hj.</td><td>1 Fach</td><td>5/2</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Musik</td><td>4 Hj.</td><td>1 Fach</td><td>5/2</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Literatur und Theater</td><td>Wahlbereich</td><td></td><td>(2)</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td rowspan="6" class="field-name">AF II<br>gesellschafts-<br>wissenschaftlich</td><td class="left">Geschichte</td><td>4 Hj.</td><td>4</td><td>5/2</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Geographie</td><td>4 Hj.</td><td>20.4 Hj.</td><td>5/2</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Gemeinschaftskunde</td><td>4 Hj.</td><td>20.4 Hj.</td><td>5/2</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Religionslehre</td><td>4 Hj.</td><td>1 Fach</td><td>5/2</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Ethik</td><td>4 Hj.</td><td>1 Fach</td><td>5/2</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Wirtschaft</td><td>4 Hj.</td><td></td><td>5</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td rowspan="5" class="field-name">AF III<br>mathematisch-<br>naturwissenschaftlich-<br>technisch</td><td class="left">Mathematik</td><td>4 Hj.</td><td>4</td><td>5/3</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Biologie</td><td>4 Hj.</td><td>mind. 1 NW</td><td>5/3</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Chemie</td><td>4 Hj.</td><td>mind. 1 NW</td><td>5/3</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Physik</td><td>4 Hj.</td><td>mind. 1 NW</td><td>5/3</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">NwT</td><td>4 Hj.***</td><td>mind. 1 NW</td><td>3</td><td>3</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Sport</td><td>4 Hj.</td><td></td><td>5/2</td><td>5</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="field-name">AF*</td><td class="left">Besondere Lernleistung</td><td>Wahlbereich</td><td></td><td>(2)</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td rowspan="6" class="field-name">Wahlbereich<br>(mögliche<br>Belegung)</td><td class="left">Astronomie</td><td rowspan="6">Wahlbereich</td><td></td><td>(2)</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Literatur</td><td></td><td>(2)</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Philosophie</td><td></td><td>(2)</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Psychologie</td><td></td><td>(2)</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Vertiefungskurs Mathematik</td><td></td><td>(2 0.4)</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="left">Vertiefungskurs Sprache</td><td></td><td>(2 0.4)</td><td>2</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

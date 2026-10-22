@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 from PySide6.QtCore import Qt
+from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import QMainWindow, QSplitter
 
-from .widgets import VariableTextPanel
 from .wizard import CourseWizard
 
 
@@ -17,14 +19,9 @@ class MainWindow(QMainWindow):
 
         splitter = QSplitter(Qt.Orientation.Horizontal, self)
 
-        self.info_panel = VariableTextPanel(self)
-        self.info_panel.set_info_lines(
-            [
-                "Template info panel",
-                "Use set_info_text() or set_info_lines() to update content.",
-                "You can bind this panel to selection/validation state.",
-            ]
-        )
+        self.info_panel = QWebEngineView(self)
+        html_path = Path(__file__).resolve().parents[3] / "resources" / "kurswahl-tabellen.html"
+        self.info_panel.setHtml(html_path.read_text(encoding="utf-8"))
 
         self.wizard = CourseWizard(self)
 
