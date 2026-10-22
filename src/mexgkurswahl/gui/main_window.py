@@ -22,52 +22,26 @@ class MainWindow(QMainWindow):
 
         html = create_table_html(
             exam_subjects=[
-                "Deutsch",
-                "Physik",
-                "Sport",
-                "Mathematik",
-                "Geschichte",
+                "?",
+                "?",
+                "?",
+                "?",
+                "?",
             ],
             main_subjects_by_category={
-                "AF I": [
-                    "Deutsch",
-                    "Englisch",
-                    "Französisch",
-                    "Latein",
-                    "Griechisch",
-                    "Russisch",
-                    "Spanisch",
-                    "Italienisch",
-                    "Portugiesisch",
-                    "Bildende Kunst",
-                    "Musik",
-                    "Literatur und Theater",
+                "LF": [
+                    "?",
+                    "?",
+                    "?",
+                    "?",
                 ],
-                "AF II": [
-                    "Geschichte",
-                    "Geographie",
-                    "Gemeinschaftskunde",
-                    "Religionslehre",
-                    "Ethik",
-                    "Wirtschaft",
+                "BF 3-st.": [
+                    "Wirtschaft/Technik",
                 ],
-                "AF III": [
-                    "Mathematik",
-                    "Biologie",
-                    "Chemie",
-                    "Physik",
-                    "NwT",
+                "BF 2-st.": [
+                    "?",
                 ],
-                "": ["Sport"],
-                "AF*": ["Besondere Lernleistung"],
-                "Wahlb.": [
-                    "Astronomie",
-                    "Literatur",
-                    "Philosophie",
-                    "Psychologie",
-                    "Vertiefungskurs Mathematik",
-                    "Vertiefungskurs Sprache",
-                ],
+                "Wahlb.:": ["---"],
             },
         )
         self.info_panel.setHtml(html)

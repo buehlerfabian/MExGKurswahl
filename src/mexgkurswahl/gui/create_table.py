@@ -31,7 +31,17 @@ DEFAULT_MAIN_SUBJECTS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "Literatur und Theater",
         ),
     ),
-    ("AF II", ("Geschichte", "Geographie", "Gemeinschaftskunde", "Religionslehre", "Ethik", "Wirtschaft")),
+    (
+        "AF II",
+        (
+            "Geschichte",
+            "Geographie",
+            "Gemeinschaftskunde",
+            "Religionslehre",
+            "Ethik",
+            "Wirtschaft",
+        ),
+    ),
     ("AF III", ("Mathematik", "Biologie", "Chemie", "Physik", "NwT")),
     ("", ("Sport",)),
     ("AF*", ("Besondere Lernleistung",)),
@@ -96,7 +106,7 @@ HTML_TEMPLATE = """<!doctype html>
     </colgroup>
     <thead>
       <tr>
-        <th rowspan="2">Aufgaben-<br>felder</th>
+        <th rowspan="2"></th>
         <th rowspan="2">Fächer</th>
         <th colspan="4">Wochenstunden in den Kursen</th>
       </tr>
@@ -119,20 +129,26 @@ def create_table_html(
     """Create the full table HTML with dynamic exam and subject rows."""
     exam_rows = _render_exam_rows(exam_subjects)
     main_rows = _render_main_rows(main_subjects_by_category)
-    return HTML_TEMPLATE.replace("{{EXAM_ROWS}}", exam_rows).replace("{{MAIN_ROWS}}", main_rows)
+    return HTML_TEMPLATE.replace("{{EXAM_ROWS}}", exam_rows).replace(
+        "{{MAIN_ROWS}}", main_rows
+    )
 
 
 def create_default_table_html() -> str:
     """Create full table HTML with built-in default subjects."""
     return create_table_html(
         exam_subjects=DEFAULT_EXAM_SUBJECTS,
-        main_subjects_by_category={label: list(subjects) for label, subjects in DEFAULT_MAIN_SUBJECTS},
+        main_subjects_by_category={
+            label: list(subjects) for label, subjects in DEFAULT_MAIN_SUBJECTS
+        },
     )
 
 
 def _render_exam_rows(exam_subjects: Sequence[str]) -> str:
     if len(exam_subjects) != len(EXAM_ROW_MARKERS):
-        raise ValueError(f"Expected {len(EXAM_ROW_MARKERS)} exam subjects, got {len(exam_subjects)}")
+        raise ValueError(
+            f"Expected {len(EXAM_ROW_MARKERS)} exam subjects, got {len(exam_subjects)}"
+        )
 
     rows = [
         f"      <tr><td>{marker}</td><th>{escape(subject)}</th></tr>"
@@ -150,13 +166,17 @@ def _render_main_rows(main_subjects_by_category: Mapping[str, Sequence[str]]) ->
         first_subject, *rest = subjects
         rows.append(
             "      <tr>"
-            f"<td rowspan=\"{len(subjects)}\" class=\"field-name\">{escape(category)}</td>"
-            f"<td class=\"left\">{escape(first_subject)}</td><td></td><td></td><td></td><td></td>"
+            f'<td rowspan="{len(subjects)}" class="field-name">{escape(category)}</td>'
+            f'<td class="left">{escape(first_subject)}</td><td></td><td></td><td></td><td></td>'
             "</tr>"
         )
         for subject in rest:
-            rows.append(f"      <tr><td class=\"left\">{escape(subject)}</td><td></td><td></td><td></td><td></td></tr>")
+            rows.append(
+                f'      <tr><td class="left">{escape(subject)}</td><td></td><td></td><td></td><td></td></tr>'
+            )
 
     if not rows:
-        rows.append("      <tr><td class=\"field-name\"></td><td class=\"left\"></td><td></td><td></td><td></td><td></td></tr>")
+        rows.append(
+            '      <tr><td class="field-name"></td><td class="left"></td><td></td><td></td><td></td><td></td></tr>'
+        )
     return "\n".join(rows)
