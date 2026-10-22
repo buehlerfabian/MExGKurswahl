@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-from pathlib import Path
-
 from PySide6.QtCore import Qt
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import QMainWindow, QSplitter
 
+from .create_table import create_table_html
 from .wizard import CourseWizard
 
 
@@ -20,8 +19,58 @@ class MainWindow(QMainWindow):
         splitter = QSplitter(Qt.Orientation.Horizontal, self)
 
         self.info_panel = QWebEngineView(self)
-        html_path = Path(__file__).resolve().parents[3] / "resources" / "kurswahl-tabellen.html"
-        self.info_panel.setHtml(html_path.read_text(encoding="utf-8"))
+
+        html = create_table_html(
+            exam_subjects=[
+                "Deutsch",
+                "Physik",
+                "Sport",
+                "Mathematik",
+                "Geschichte",
+            ],
+            main_subjects_by_category={
+                "AF I": [
+                    "Deutsch",
+                    "Englisch",
+                    "Französisch",
+                    "Latein",
+                    "Griechisch",
+                    "Russisch",
+                    "Spanisch",
+                    "Italienisch",
+                    "Portugiesisch",
+                    "Bildende Kunst",
+                    "Musik",
+                    "Literatur und Theater",
+                ],
+                "AF II": [
+                    "Geschichte",
+                    "Geographie",
+                    "Gemeinschaftskunde",
+                    "Religionslehre",
+                    "Ethik",
+                    "Wirtschaft",
+                ],
+                "AF III": [
+                    "Mathematik",
+                    "Biologie",
+                    "Chemie",
+                    "Physik",
+                    "NwT",
+                ],
+                "": ["Sport"],
+                "AF*": ["Besondere Lernleistung"],
+                "Wahlb.": [
+                    "Astronomie",
+                    "Literatur",
+                    "Philosophie",
+                    "Psychologie",
+                    "Vertiefungskurs Mathematik",
+                    "Vertiefungskurs Sprache",
+                ],
+            },
+        )
+        self.info_panel.setHtml(html)
 
         self.wizard = CourseWizard(self)
 
