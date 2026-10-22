@@ -1,32 +1,38 @@
 from dataclasses import dataclass, field
 
+from .constants import ABEREICHE, KURSART
+
 
 @dataclass
 class StudentCourse:
     """Ein einzelner von einem Schüler gewählter Kurs."""
 
-    subject: str
-    level: str
+    fach: str
+    aufgbereich: str
+    kursart: str
+    kurszahl: int
+    stdzahl: int
 
     def __post_init__(self):
-        self.subject = self.subject.strip()
-        self.level = self.level.strip().upper()
-
-        if not self.subject:
-            raise ValueError("Das Fach darf nicht leer sein.")
-        if not self.level:
-            raise ValueError("Das Kursniveau darf nicht leer sein.")
+        if self.aufgbereich not in ABEREICHE:
+            raise ValueError(f"Ungültiger Aufgbereich: {self.aufgbereich}")
+        if self.kursart not in KURSART:
+            raise ValueError(f"Ungültige Kursart: {self.kursart}")
+        if not isinstance(self.kurszahl, int) or self.kurszahl <= 0:
+            raise ValueError(f"Ungültige Kurszahl: {self.kurszahl}")
+        if not isinstance(self.stdzahl, int) or self.stdzahl <= 0:
+            raise ValueError(f"Ungültige Stundenzahl: {self.stdzahl}")
 
 
 @dataclass
 class StudentSelection:
-    """Die Auswahl eines Schülers als Sammlung von Kursen."""
+    """Die Auswahl eines Schülers als Sammlung von Kursen mit Kursanzahl."""
 
-    courses: list = field(default_factory=list)
+    courses: list[tuple[StudentCourse, int]] = field(default_factory=list)
 
-    def __init__(self, courses):
+    def __init__(self, courses: list[tuple[StudentCourse, int]]):
         self.courses = list(courses)
 
     @property
     def subjects(self):
-        return [course.subject for course in self.courses]
+        return [(course.fach, course.kursart, count) for course, count in self.courses]

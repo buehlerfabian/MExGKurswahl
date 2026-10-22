@@ -1,0 +1,51 @@
+from .models import StudentCourse
+
+# Leistungsfächer
+LEISTUNGSFAECHER = [
+    StudentCourse(f, "AB3", "LF", kurszahl=4, stdzahl=5)
+    for f in ["M", "Bio", "Ch", "Ph", "Inf"]
+]
+LEISTUNGSFAECHER.extend(
+    [
+        StudentCourse(f, "AB1", "LF", kurszahl=4, stdzahl=5)
+        for f in ["D", "E", "F", "L", "Mu", "BK"]
+    ]
+)
+LEISTUNGSFAECHER.extend(
+    [
+        StudentCourse(f, "AB2", "LF", kurszahl=4, stdzahl=5)
+        for f in ["G", "Geo", "Gk", "RelK", "RelEv", "Eth"]
+    ]
+)
+LEISTUNGSFAECHER.append(StudentCourse("Sp", "Sp", "LF", kurszahl=4, stdzahl=5))
+
+# Basisfächer
+BASISFAECHER = [
+    StudentCourse(f, "AB3", "BF", kurszahl=4, stdzahl=3)
+    for f in ["M", "Bio", "Ch", "Ph", "Inf"]
+]
+BASISFAECHER.extend(
+    [StudentCourse(f, "AB1", "BF", kurszahl=4, stdzahl=3) for f in ["D", "E", "F", "L"]]
+)
+BASISFAECHER.extend(
+    [StudentCourse(f, "AB1", "BF", kurszahl=4, stdzahl=2) for f in ["Mu", "BK"]]
+)
+BASISFAECHER.extend(
+    [
+        StudentCourse(f, "AB2", "BF", kurszahl=4, stdzahl=2)
+        for f in ["G", "RelK", "RelEv", "Eth"]
+    ]
+)
+BASISFAECHER.extend(
+    [StudentCourse(f, "AB2", "BF", kurszahl=2, stdzahl=2) for f in ["Geo", "Gk"]]
+)
+BASISFAECHER.append(StudentCourse("Sp", "Sp", "BF", kurszahl=4, stdzahl=2))
+
+# Wahlfächer
+WAHLFAECHER = [
+    StudentCourse(f, "AB3", "WF", kurszahl=4, stdzahl=2)
+    for f in ["VKM", "DGeo", "CAS", "Astro", "Inf", "Geo"]
+]
+WAHLFAECHER.extend(
+    [StudentCourse(f, "AB2", "WF", kurszahl=4, stdzahl=2) for f in ["Phil", "Psy"]]
+)
