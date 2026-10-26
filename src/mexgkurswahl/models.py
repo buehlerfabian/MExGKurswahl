@@ -11,7 +11,7 @@ class StudentCourse:
     aufgbereich: str
     kursart: str
     kurszahl: int
-    stdzahl: int
+    stdzahl: tuple[int, int, int, int]
 
     def __post_init__(self):
         if self.aufgbereich not in ABEREICHE:
@@ -20,7 +20,7 @@ class StudentCourse:
             raise ValueError(f"Ungültige Kursart: {self.kursart}")
         if not isinstance(self.kurszahl, int) or self.kurszahl <= 0:
             raise ValueError(f"Ungültige Kurszahl: {self.kurszahl}")
-        if not isinstance(self.stdzahl, int) or self.stdzahl <= 0:
+        if not isinstance(self.stdzahl, tuple) or any(s < 0 for s in self.stdzahl):
             raise ValueError(f"Ungültige Stundenzahl: {self.stdzahl}")
 
 
@@ -30,8 +30,18 @@ class StudentSelection:
 
     courses: list[tuple[StudentCourse, int, str]] = field(default_factory=list)
 
-    def __init__(self, courses: list[tuple[StudentCourse, int, str]]):
-        self.courses = list(courses)
+    def __init__(self, courses=None):
+        if courses is None:
+            self.courses = []
+        else:
+            self.courses = list(courses)
+
+    def add_course(self, course, count=None, exam=None):
+        if not isinstance(course, StudentCourse):
+            raise TypeError("Expected a StudentCourse instance")
+        if count is None:
+            count = course.kurszahl
+        self.courses.append((course, count, exam))
 
     @property
     def subjects(self):

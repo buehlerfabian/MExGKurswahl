@@ -5,59 +5,6 @@ from typing import Mapping, Sequence
 
 EXAM_ROW_MARKERS: tuple[str, ...] = ("(L)", "(L)", "(L)", "(B)", "(B)")
 
-DEFAULT_EXAM_SUBJECTS: tuple[str, ...] = (
-    "Deutsch",
-    "Physik",
-    "Sport",
-    "Mathematik",
-    "Geschichte",
-)
-
-DEFAULT_MAIN_SUBJECTS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    (
-        "AF I",
-        (
-            "Deutsch",
-            "Englisch",
-            "Französisch",
-            "Latein",
-            "Griechisch",
-            "Russisch",
-            "Spanisch",
-            "Italienisch",
-            "Portugiesisch",
-            "Bildende Kunst",
-            "Musik",
-            "Literatur und Theater",
-        ),
-    ),
-    (
-        "AF II",
-        (
-            "Geschichte",
-            "Geographie",
-            "Gemeinschaftskunde",
-            "Religionslehre",
-            "Ethik",
-            "Wirtschaft",
-        ),
-    ),
-    ("AF III", ("Mathematik", "Biologie", "Chemie", "Physik", "NwT")),
-    ("", ("Sport",)),
-    ("AF*", ("Besondere Lernleistung",)),
-    (
-        "Wahlb.",
-        (
-            "Astronomie",
-            "Literatur",
-            "Philosophie",
-            "Psychologie",
-            "Vertiefungskurs Mathematik",
-            "Vertiefungskurs Sprache",
-        ),
-    ),
-)
-
 
 HTML_TEMPLATE = """<!doctype html>
 <html lang="de">
@@ -66,27 +13,47 @@ HTML_TEMPLATE = """<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kurswahlbogen – Tabellen</title>
   <style>
-    @page { size: A4 landscape; margin: 11mm; }
     * { box-sizing: border-box; }
-    body { margin: 0; color: #111; background: #fff; font: 10px/1.15 Arial, Helvetica, sans-serif; }
-    main { width: 100%; }
+    body {
+      margin: 0;
+      color: #111;
+      background: #fff;
+      font: 14pt/1.15 Arial, Helvetica, sans-serif;
+    }
+    main {
+      width: 100%;
+      margin: 0;
+      padding: 4mm;
+    }
     table { border-collapse: collapse; table-layout: fixed; }
-    .exam { width: 28%; margin-bottom: 8mm; font-size: 10px; }
+    .exam {
+      width: 28%;
+      margin-bottom: 4mm;
+      font-size: 12px;
+    }
     th, td { border: 1px solid #222; padding: 3px 4px; vertical-align: middle; }
     .exam caption { caption-side: top; text-align: left; font-weight: 700; padding: 0 0 3px; }
     .exam th { text-align: left; font-weight: 400; }
     .exam .mark { width: 20%; text-align: center; }
     .exam .subject { width: 80%; }
-    .main { width: 100%; font-size: 8px; }
+    .main {
+      width: 100%;
+      font-size: 10px;
+    }
     .main th { font-weight: 600; text-align: center; }
     .main td { text-align: center; height: 17px; }
     .main .left { text-align: left; }
     .main .field { width: 14%; }
-    .main .subject { width: 34%; }
-    .main .term { width: 13%; }
+    .main .subject { width: 12%; }
+    .main .term { width: 8%; }
     .field-name { font-weight: 600; }
-    .subtle { font-size: 7px; }
-    @media screen { body { padding: 14mm; } main { max-width: 270mm; margin: auto; } }
+    .subtle { font-size: 8px; }
+    .total-row { height: 22px; }
+    .total-row td, .total-row th { font-weight: 700; }
+    @media screen {
+      body { padding: 0; }
+      main { max-width: none; margin: 0; }
+    }
   </style>
 </head>
 <body>
@@ -134,16 +101,6 @@ def create_table_html(
     )
 
 
-def create_default_table_html() -> str:
-    """Create full table HTML with built-in default subjects."""
-    return create_table_html(
-        exam_subjects=DEFAULT_EXAM_SUBJECTS,
-        main_subjects_by_category={
-            label: list(subjects) for label, subjects in DEFAULT_MAIN_SUBJECTS
-        },
-    )
-
-
 def _render_exam_rows(exam_subjects: Sequence[str]) -> str:
     if len(exam_subjects) != len(EXAM_ROW_MARKERS):
         raise ValueError(
@@ -157,26 +114,66 @@ def _render_exam_rows(exam_subjects: Sequence[str]) -> str:
     return "\n".join(rows)
 
 
-def _render_main_rows(main_subjects_by_category: Mapping[str, Sequence[str]]) -> str:
+def _normalize_subject_entry(entry: str | tuple[str, int | str, int | str, int | str, int | str]) -> tuple[str, str, str, str, str]:
+    if isinstance(entry, str):
+        return (entry, "", "", "", "")
+
+    if isinstance(entry, tuple) and len(entry) == 5:
+        subject, *values = entry
+        normalized_values = ["" if value is None else str(value) for value in values]
+        return (str(subject), *normalized_values)
+
+    raise TypeError(
+        "Each main subject entry must be a subject name or a 5-tuple "
+        "(subject, value1, value2, value3, value4)."
+    )
+
+
+def _render_main_rows(main_subjects_by_category: Mapping[str, Sequence[str | tuple[str, int | str, int | str, int | str, int | str]]]) -> str:
     rows: list[str] = []
     for category, subjects in main_subjects_by_category.items():
         if not subjects:
             continue
 
-        first_subject, *rest = subjects
+        normalized_subjects = [_normalize_subject_entry(subject) for subject in subjects]
+        first_subject, *first_values = normalized_subjects[0]
+
         rows.append(
             "      <tr>"
-            f'<td rowspan="{len(subjects)}" class="field-name">{escape(category)}</td>'
-            f'<td class="left">{escape(first_subject)}</td><td></td><td></td><td></td><td></td>'
-            "</tr>"
+            f'<td rowspan="{len(normalized_subjects)}" class="field-name">{escape(category)}</td>'
+            f'<td class="left">{escape(first_subject)}</td>'
+            + "".join(f"<td>{escape(value)}</td>" for value in first_values)
+            + "</tr>"
         )
-        for subject in rest:
+        for subject_name, *values in normalized_subjects[1:]:
             rows.append(
-                f'      <tr><td class="left">{escape(subject)}</td><td></td><td></td><td></td><td></td></tr>'
+                "      <tr>"
+                f'<td class="left">{escape(subject_name)}</td>'
+                + "".join(f"<td>{escape(value)}</td>" for value in values)
+                + "</tr>"
             )
 
     if not rows:
         rows.append(
             '      <tr><td class="field-name"></td><td class="left"></td><td></td><td></td><td></td><td></td></tr>'
         )
+
+    rows.append('<tr><td colspan="6" style="height: 8px; border: none; padding: 0;"></td></tr>')
+
+    total_values = [0, 0, 0, 0]
+    for category, subjects in main_subjects_by_category.items():
+        for subject in subjects:
+            entry = _normalize_subject_entry(subject)
+            for i, value in enumerate(entry[1:]):
+                try:
+                    total_values[i] += int(value)
+                except (TypeError, ValueError):
+                    pass
+
+    rows.append(
+        "      <tr class=\"total-row\">"
+        '<td class="field-name" colspan="2">Wochenstunden</td>'
+        + "".join(f"<td><strong>{total}</strong></td>" for total in total_values)
+        + "</tr>"
+    )
     return "\n".join(rows)
