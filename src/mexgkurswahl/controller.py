@@ -1,6 +1,6 @@
+from . import validator
 from .kursangebot import BASISFAECHER, LEISTUNGSFAECHER
 from .models import StudentSelection
-from . import validator
 
 
 class MainController:
@@ -25,6 +25,11 @@ class MainController:
         val = validator.check_mexg(self.student_selection)
         self.main_window.add_to_checkpanel(
             "MExG-Bedingung: mindestens zwei Leistungsfächer aus AB3 gewählt", is_ok=val
+        )
+
+        val = validator.check_lf_faecher(self.student_selection)
+        self.main_window.add_to_checkpanel(
+            "Zwei LF aus D, M, Fremdspr, Naturwiss gewählt", is_ok=val
         )
 
         val = validator.check_deutsch_mathe_pruefungsfach(self.student_selection)
@@ -71,7 +76,11 @@ class MainController:
         )
 
         self.student_selection.add_course(
-            next((f for f in BASISFAECHER if f.fach == "M"), None), exam="m"
+            next((f for f in LEISTUNGSFAECHER if f.fach == "Ch"), None), exam="s"
+        )
+
+        self.student_selection.add_course(
+            next((f for f in LEISTUNGSFAECHER if f.fach == "D"), None), exam="s"
         )
 
         self.student_selection.add_course(

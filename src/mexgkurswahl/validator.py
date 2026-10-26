@@ -95,3 +95,21 @@ def check_mexg(student_selection: StudentSelection):
         if course[0].aufgbereich == "AB3" and course[0].kursart == "LF"
     ]
     return len(ab3_courses) >= 2
+
+
+def check_lf_faecher(student_selection: StudentSelection):
+    """Zwei LF müssen aus D, M, Fremdspr, Naturwiss sein."""
+    relevant_courses = 0
+    courses = [c for c in student_selection.courses if c[0].kursart == "LF"]
+    fremdspr = [c for c in courses if c[0].fach in FREMDSPRACHEN]
+    naturwiss = [c for c in courses if c[0].fach in NATURWISSENSCHAFTEN]
+    if len(fremdspr) >= 1:
+        relevant_courses += 1
+    if len(naturwiss) >= 1:
+        relevant_courses += 1
+    for course in courses:
+        if course[0].fach == "D":
+            relevant_courses += 1
+        if course[0].fach == "M":
+            relevant_courses += 1
+    return relevant_courses >= 2
