@@ -8,14 +8,14 @@ class WelcomePage(QWizardPage):
 
     def __init__(self, parent: QWizardPage | None = None) -> None:
         super().__init__(parent)
-        self.setTitle("Willkommen")
-        self.setSubTitle("Template page for an introduction or instructions.")
+        self.setTitle("Leistungsfächer")
+        self.setSubTitle(("Mathematik als Leistungsfach?"))
 
         layout = QVBoxLayout(self)
         layout.addWidget(
             QLabel(
-                "This page is a template. Replace this text with intro instructions "
-                "for users before they start the selection flow.",
+                "Soll Mathematik als Leistungsfach gewählt werden?\n\n"
+                "Mathematik als Leistungsfach:",
                 self,
             )
         )

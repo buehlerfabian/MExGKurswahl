@@ -1,6 +1,4 @@
-from __future__ import annotations
-
-from PySide6.QtWidgets import QWizard, QWidget
+from PySide6.QtWidgets import QWidget, QWizard
 
 from .pages import SelectionPage, SummaryPage, WelcomePage
 
