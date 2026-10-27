@@ -24,6 +24,8 @@ class BFWFRestPage(QWizardPage):
         self.infotext_label.setTextFormat(Qt.RichText)  # make parsing explicit
         layout.addWidget(self.infotext_label)
 
+        self.is_complete = False
+
         choice_box = QGroupBox("Auswahl")
         choice_box.setStyleSheet(
             """
@@ -50,6 +52,9 @@ class BFWFRestPage(QWizardPage):
         self.update_page(parent)
 
         self.dual_list_widget.item_moved.connect(lambda: self.update_page(parent))
+
+    def isComplete(self):
+        return self.is_complete
 
     def validatePage(self):
         self.leaving.emit()

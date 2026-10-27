@@ -1,4 +1,17 @@
+import csv
+
 from PySide6.QtCore import QObject, Slot
+from PySide6.QtGui import QTextDocument
+from PySide6.QtPrintSupport import QPrintDialog, QPrinter
+from PySide6.QtWidgets import (
+    QDialog,
+    QFileDialog,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QPushButton,
+    QVBoxLayout,
+)
 
 from . import validator
 from .kursangebot import BASISFAECHER, LEISTUNGSFAECHER, WAHLFAECHER
@@ -21,6 +34,7 @@ class MainController(QObject):
         self.main_window.wizard.bfwf_rest_page.dual_list_widget.item_moved.connect(
             self.on_bfwf_rest_page_update
         )
+        self.main_window.wizard.finished.connect(self.on_wizard_finished)
 
         self.main_window.update_student_selection(self.student_selection)
 
@@ -28,6 +42,84 @@ class MainController(QObject):
         self.student_selection.add_course(
             next((f for f in BASISFAECHER if f.fach == "W/T"), None)
         )
+
+    @Slot()
+    def on_wizard_finished(self):
+        dialog = QDialog(self.main_window)
+        dialog.setWindowTitle("Speichern und Drucken")
+        layout = QVBoxLayout()
+        # add input field for student name
+        layout.addWidget(QLabel("Name:"))
+        self.name_input = QLineEdit()
+        self.name_input.setPlaceholderText("Vorname Nachname")
+        layout.addWidget(self.name_input)
+        save_button = QPushButton("Speichern")
+        print_button = QPushButton("Drucken")
+        print_button.setEnabled(False)
+        horizontal_layout = QHBoxLayout()
+        horizontal_layout.addWidget(save_button)
+        horizontal_layout.addWidget(print_button)
+        layout.addLayout(horizontal_layout)
+        dialog.setLayout(layout)
+
+        save_button.clicked.connect(
+            lambda: self.on_save_clicked("".join(self.name_input.text().split()))
+        )
+
+        print_button.clicked.connect(lambda: self.on_print_clicked())
+
+        close_button = QPushButton("Beenden")
+        layout.addWidget(close_button)
+        close_button.clicked.connect(self.main_window.close)
+
+        dialog.exec()
+        self.main_window.close()
+
+    @Slot()
+    def on_print_clicked(self):
+        # use system printing dialog to print
+        printer = QPrinter()
+        dialog = QPrintDialog(printer, self.main_window)
+        if dialog.exec() == QDialog.Accepted:
+            # print a html representation of the student selection
+            html_content = self.main_window.get_table_html()
+            doc = QTextDocument()
+            doc.setHtml(html_content)
+            doc.print_(printer)
+
+    @Slot(str)
+    def on_save_clicked(self, file_name_proposed):
+        if not file_name_proposed:
+            file_name_proposed = ""
+        file_name, _ = QFileDialog.getSaveFileName(
+            self.main_window,
+            "Speichern unter",
+            "Kurswahl-" + file_name_proposed,
+            "CSV Files (*.csv)",
+        )
+        # remove possible wrong suffix and add .csv
+        if file_name and not file_name.endswith(".csv"):
+            file_name = file_name.rsplit(".", 1)[0] + ".csv"
+
+        if file_name:
+            # export student selection to CSV
+            with open(file_name, "w", newline="") as csvfile:
+                writer = csv.writer(csvfile)
+                writer.writerow(
+                    ["Fach", "Kursart", "J1.1", "J1.2", "J2.1", "J2.2", "Prüfungsart"]
+                )
+                for course in self.student_selection.courses:
+                    writer.writerow(
+                        [
+                            course[0].fach,
+                            course[0].kursart,
+                            course[0].stdzahl[0],
+                            course[0].stdzahl[1],
+                            course[0].stdzahl[2],
+                            course[0].stdzahl[3],
+                            course[2],
+                        ]
+                    )
 
     @Slot()
     def on_lfm_page_leaving(self):
@@ -85,65 +177,90 @@ class MainController(QObject):
     def _update_checkpanel(self):
         self.main_window.clear_checkpanel()
 
-        val = validator.check_anzahl_leistungsfaecher(self.student_selection)
+        val1 = validator.check_anzahl_leistungsfaecher(self.student_selection)
         self.main_window.add_to_checkpanel(
-            f"Anzahl Leistungsfächer: {val[1]} von 3", is_ok=val[0]
+            f"Anzahl Leistungsfächer: {val1[1]} von 3", is_ok=val1[0]
         )
 
-        val = validator.check_mexg(self.student_selection)
+        val2 = validator.check_mexg(self.student_selection)
         self.main_window.add_to_checkpanel(
-            "MExG-Bedingung: mindestens zwei Leistungsfächer aus AB3 gewählt", is_ok=val
+            "MExG-Bedingung: mindestens zwei Leistungsfächer aus AB3 gewählt", is_ok=val2
         )
 
-        val = validator.check_lf_faecher(self.student_selection)
+        val3 = validator.check_lf_faecher(self.student_selection)
         self.main_window.add_to_checkpanel(
-            "Zwei LF aus D, M, Fremdspr, Naturwiss gewählt", is_ok=val
+            "Zwei LF aus D, M, Fremdspr, Naturwiss gewählt", is_ok=val3
         )
 
-        val = validator.check_deutsch_mathe_pruefungsfach(self.student_selection)
+        val4 = validator.check_deutsch_mathe_pruefungsfach(self.student_selection)
         self.main_window.add_to_checkpanel(
-            "Deutsch und Mathematik als Prüfungsfach gewählt", is_ok=val
+            "Deutsch und Mathematik als Prüfungsfach gewählt", is_ok=val4
         )
 
-        val = validator.check_fremdspr_natw(self.student_selection)
+        val5 = validator.check_fremdspr_natw(self.student_selection)
         self.main_window.add_to_checkpanel(
-            "mindestens 2 Fremdsprachen oder 2 Naturwissenschaften gewählt", is_ok=val
+            "mindestens 2 Fremdsprachen oder 2 Naturwissenschaften gewählt", is_ok=val5
         )
 
-        val = validator.check_fremdsprache(self.student_selection)
+        val6 = validator.check_fremdsprache(self.student_selection)
         self.main_window.add_to_checkpanel(
-            "mindestens eine Fremdsprache gewählt", is_ok=val
+            "mindestens eine Fremdsprache gewählt", is_ok=val6
         )
 
-        val = validator.check_naturwiss(self.student_selection)
+        val7 = validator.check_naturwiss(self.student_selection)
         self.main_window.add_to_checkpanel(
-            "mindestens eine Naturwissenschaft gewählt", is_ok=val
+            "mindestens eine Naturwissenschaft gewählt", is_ok=val7
         )
 
-        val = validator.check_geschichte(self.student_selection)
-        self.main_window.add_to_checkpanel("Geschichte gewählt", is_ok=val)
+        val8 = validator.check_geschichte(self.student_selection)
+        self.main_window.add_to_checkpanel("Geschichte gewählt", is_ok=val8)
 
-        val = validator.check_geographie(self.student_selection)
-        self.main_window.add_to_checkpanel("Geographie gewählt", is_ok=val)
+        val9 = validator.check_geographie(self.student_selection)
+        self.main_window.add_to_checkpanel("Geographie gewählt", is_ok=val9)
 
-        val = validator.check_gk(self.student_selection)
-        self.main_window.add_to_checkpanel("Gemeinschaftskunde gewählt", is_ok=val)
+        val10 = validator.check_gk(self.student_selection)
+        self.main_window.add_to_checkpanel("Gemeinschaftskunde gewählt", is_ok=val10)
 
-        val = validator.check_rel_eth(self.student_selection)
-        self.main_window.add_to_checkpanel("Religion oder Ethik gewählt", is_ok=val)
+        val11 = validator.check_rel_eth(self.student_selection)
+        self.main_window.add_to_checkpanel("Religion oder Ethik gewählt", is_ok=val11)
 
-        val = validator.check_bk_mu(self.student_selection)
-        self.main_window.add_to_checkpanel("Bildende Kunst oder Musik gewählt", is_ok=val)
+        val12 = validator.check_bk_mu(self.student_selection)
+        self.main_window.add_to_checkpanel("Bildende Kunst oder Musik gewählt", is_ok=val12)
 
-        val = validator.check_sport(self.student_selection)
-        self.main_window.add_to_checkpanel("Sport gewählt", is_ok=val)
+        val13 = validator.check_sport(self.student_selection)
+        self.main_window.add_to_checkpanel("Sport gewählt", is_ok=val13)
 
-        val = validator.check_anzahl_kurse(self.student_selection)
+        val14 = validator.check_anzahl_kurse(self.student_selection)
         self.main_window.add_to_checkpanel(
-            f"Mindestens 42 Kurse gewählt (aktuell: {val[1]})", is_ok=val[0]
+            f"Mindestens 42 Kurse gewählt (aktuell: {val14[1]})", is_ok=val14[0]
         )
 
-        val = validator.check_average_semester_course(self.student_selection)
+        val15 = validator.check_average_semester_course(self.student_selection)
         self.main_window.add_to_checkpanel(
-            "Im Durchschnitt mindestens 31 Kurse pro Halbjahr belegt", is_ok=val
+            "Im Durchschnitt mindestens 31 Kurse pro Halbjahr belegt", is_ok=val15
         )
+
+        if all(
+            [
+                val1,
+                val2,
+                val3,
+                val4,
+                val5,
+                val6,
+                val7,
+                val8,
+                val9,
+                val10,
+                val11,
+                val12,
+                val13,
+                val14[0],
+                val15,
+            ]
+        ):
+            self.main_window.wizard.bfwf_rest_page.is_complete = True
+            self.main_window.wizard.bfwf_rest_page.completeChanged.emit()
+        else:
+            self.main_window.wizard.bfwf_rest_page.is_complete = False
+            self.main_window.wizard.bfwf_rest_page.completeChanged.emit()

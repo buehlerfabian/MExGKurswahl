@@ -24,7 +24,7 @@ class MainWindow(QMainWindow):
 
         self.studentSelection = StudentSelection()
 
-        self.info_panel.setHtml(self._get_table_html())
+        self.info_panel.setHtml(self.get_table_html())
 
         self.wizard = CourseWizard(self)
 
@@ -43,7 +43,7 @@ class MainWindow(QMainWindow):
 
         self.setCentralWidget(vertical_splitter)
 
-    def _get_table_html(self):
+    def get_table_html(self):
         lf_list = [
             (subject[0].fach,) + subject[0].stdzahl
             for subject in self.studentSelection.courses
@@ -103,7 +103,7 @@ class MainWindow(QMainWindow):
         if not isinstance(student_selection, StudentSelection):
             raise TypeError("Expected a StudentSelection instance")
         self.studentSelection = student_selection
-        self.info_panel.setHtml(self._get_table_html())
+        self.info_panel.setHtml(self.get_table_html())
 
     def clear_checkpanel(self):
         self.checkPanel.clear()
