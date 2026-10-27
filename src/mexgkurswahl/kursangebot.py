@@ -14,7 +14,7 @@ LEISTUNGSFAECHER.extend(
 LEISTUNGSFAECHER.extend(
     [
         StudentCourse(f, "AB2", "LF", kurszahl=4, stdzahl=(5, 5, 5, 5))
-        for f in ["G", "Geo", "Gk", "RelK", "RelEv", "Eth"]
+        for f in ["G", "Geo", "Gk", "Rel", "Eth"]
     ]
 )
 LEISTUNGSFAECHER.append(StudentCourse("Sp", "Sp", "LF", kurszahl=4, stdzahl=(5, 5, 5, 5)))
@@ -36,7 +36,7 @@ BASISFAECHER.extend(
 BASISFAECHER.extend(
     [
         StudentCourse(f, "AB2", "BF", kurszahl=4, stdzahl=(2, 2, 2, 2))
-        for f in ["G", "RelK", "RelEv", "Eth"]
+        for f in ["G", "Rel", "Eth"]
     ]
 )
 BASISFAECHER.extend([StudentCourse("Geo", "AB2", "BF", kurszahl=2, stdzahl=(2, 2, 0, 0))])
@@ -48,7 +48,7 @@ BASISFAECHER.append(StudentCourse("Sp", "Sp", "BF", kurszahl=4, stdzahl=(2, 2, 2
 # Wahlfächer
 WAHLFAECHER = [
     StudentCourse(f, "AB3", "WF", kurszahl=4, stdzahl=(2, 2, 2, 2))
-    for f in ["VKM", "DGeo", "CAS", "Astro", "Inf", "Geo"]
+    for f in ["VKM", "DGeo", "CAS", "Astro"]
 ]
 WAHLFAECHER.extend(
     [

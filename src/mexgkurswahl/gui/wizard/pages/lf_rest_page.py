@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (
     QWizardPage,
 )
 
-from ....kursangebot import BASISFAECHER, LEISTUNGSFAECHER
+from ....kursangebot import LEISTUNGSFAECHER
 
 
 class LFRestPage(QWizardPage):
@@ -134,3 +134,10 @@ class LFRestPage(QWizardPage):
         # remove the item that is selected in lf2_combo
         lf3_list = [fach for fach in lf3_list if fach != self.lf2_combo.currentText()]
         return lf3_list
+
+    def get_lf_rest_selection(self):
+        return [
+            self.lf1_combo.currentText(),
+            self.lf2_combo.currentText(),
+            self.lf3_combo.currentText(),
+        ]

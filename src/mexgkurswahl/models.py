@@ -37,15 +37,19 @@ class StudentSelection:
             self.courses = list(courses)
 
     def add_course(self, course, count=None, exam=None):
-        if not isinstance(course, StudentCourse):
-            raise TypeError("Expected a StudentCourse instance")
-        if count is None:
-            count = course.kurszahl
-        self.courses.append((course, count, exam))
+        if isinstance(course, StudentCourse):
+            if count is None:
+                count = course.kurszahl
+            self.courses.append((course, count, exam))
 
     @property
     def subjects(self):
         return [
             (course.fach, course.kursart, count, exam)
             for course, count, exam in self.courses
+        ]
+
+    def remove_bf_selection(self):
+        self.courses = [
+            (course, count, exam) for course, count, exam in self.courses if exam == "s"
         ]

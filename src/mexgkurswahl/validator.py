@@ -12,8 +12,11 @@ def check_anzahl_leistungsfaecher(student_selection: StudentSelection):
 
 def check_deutsch_mathe_pruefungsfach(student_selection: StudentSelection):
     """Es muss sowohl Deutsch als auch Mathematik gewählt sein (als Prüfungsfach)."""
-    deutsch = any(course[0].fach == "Deutsch" for course in student_selection.courses)
-    mathe = any(course[0].fach == "Mathematik" for course in student_selection.courses)
+    liste_pruefungsfaecher = [
+        course[0] for course in student_selection.courses if course[2]
+    ]
+    deutsch = any(course.fach == "D" for course in liste_pruefungsfaecher)
+    mathe = any(course.fach == "M" for course in liste_pruefungsfaecher)
     return deutsch and mathe
 
 
@@ -68,10 +71,9 @@ def check_gk(student_selection: StudentSelection):
 
 def check_rel_eth(student_selection: StudentSelection):
     """Es muss entweder Religion oder Ethik gewählt sein."""
-    religion_k = any(course[0].fach == "RelK" for course in student_selection.courses)
-    religion_ev = any(course[0].fach == "RelEv" for course in student_selection.courses)
+    religion = any(course[0].fach == "Rel" for course in student_selection.courses)
     ethik = any(course[0].fach == "Eth" for course in student_selection.courses)
-    return sum([religion_k, religion_ev, ethik]) == 1
+    return sum([religion, ethik]) == 1
 
 
 def check_bk_mu(student_selection: StudentSelection):

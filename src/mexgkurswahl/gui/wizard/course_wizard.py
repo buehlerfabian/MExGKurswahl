@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QWidget, QWizard
 
-from .pages import LFRestPage, MLFPage
+from .pages import BF1Page, BFWFRestPage, LFRestPage, MLFPage
 
 
 class CourseWizard(QWizard):
@@ -17,3 +17,9 @@ class CourseWizard(QWizard):
 
         self.lf_rest_page = LFRestPage(self)
         self.addPage(self.lf_rest_page)
+
+        self.bf1_page = BF1Page(self)
+        self.addPage(self.bf1_page)
+
+        self.bfwf_rest_page = BFWFRestPage(self)
+        self.addPage(self.bfwf_rest_page)
