@@ -2,8 +2,8 @@ import sys
 
 from PySide6.QtWidgets import QApplication
 
-from .controller import MainController
-from .gui import MainWindow
+from mexgkurswahl.controller import MainController
+from mexgkurswahl.gui import MainWindow
 
 
 def main():
