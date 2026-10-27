@@ -80,3 +80,6 @@ class DualListWidget(QWidget):
         return [
             self.selected_list.item(i).text() for i in range(self.selected_list.count())
         ]
+
+    def clear_selected_items(self):
+        self.selected_list.clear()

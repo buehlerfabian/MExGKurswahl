@@ -49,6 +49,9 @@ class BF1Page(QWizardPage):
         form_layout.addRow("1. BF:", self.bf1_combo)
         choice_box.setLayout(form_layout)
         layout.addWidget(choice_box)
+        self.bf1_combo.currentIndexChanged.connect(
+            lambda: parent.bfwf_rest_page.dual_list_widget.clear_selected_items()
+        )
 
     def validatePage(self):
         self.leaving.emit()
@@ -63,7 +66,11 @@ class BF1Page(QWizardPage):
                 self.infotext_label.setText(label_text)
                 self.bf1_combo.clear()
                 self.bf1_combo.addItems(
-                    [f.fach for f in BASISFAECHER if f.aufgbereich == "AB2"]
+                    [
+                        f.fach
+                        for f in BASISFAECHER
+                        if f.aufgbereich == "AB2" and f.fach != "W/T"
+                    ]
                 )
             else:
                 label_text = f"Du hast M, {lf_selection[1]} und {lf_selection[2]} als LF gewählt.<br>"
@@ -79,4 +86,4 @@ class BF1Page(QWizardPage):
             self.bf1_combo.addItem("M")
 
     def get_bf1_selection(self):
-        return self.bf1_combo.currentText()
+        return [self.bf1_combo.currentText()]

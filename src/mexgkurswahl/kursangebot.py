@@ -36,7 +36,7 @@ BASISFAECHER.extend(
 BASISFAECHER.extend(
     [
         StudentCourse(f, "AB2", "BF", kurszahl=4, stdzahl=(2, 2, 2, 2))
-        for f in ["G", "Rel", "Eth"]
+        for f in ["G", "Rel", "Eth", "W/T"]
     ]
 )
 BASISFAECHER.extend([StudentCourse("Geo", "AB2", "BF", kurszahl=2, stdzahl=(2, 2, 0, 0))])

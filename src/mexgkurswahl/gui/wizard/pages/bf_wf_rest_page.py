@@ -97,6 +97,9 @@ class BFWFRestPage(QWizardPage):
         ):
             courses = [course for course in courses if course != "Rel"]
 
+        # remove "W/T" as it is automatically selected
+        courses = [course for course in courses if course != "W/T"]
+
         return courses
 
     def get_bfwf_selection(self):

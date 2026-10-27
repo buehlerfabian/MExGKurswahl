@@ -123,3 +123,13 @@ def check_anzahl_kurse(student_selection: StudentSelection):
     for c in student_selection.courses:
         anz += c[0].kurszahl
     return (anz >= 42, anz)
+
+
+def check_average_semester_course(student_selection: StudentSelection):
+    """Es müssen im Durchschnitt mindestens 31 Kurse pro Halbjahr belegt sein."""
+    j11_courses = sum(c[0].stdzahl[0] for c in student_selection.courses)
+    j12_courses = sum(c[0].stdzahl[1] for c in student_selection.courses)
+    j21_courses = sum(c[0].stdzahl[2] for c in student_selection.courses)
+    j22_courses = sum(c[0].stdzahl[3] for c in student_selection.courses)
+    average_courses = (j11_courses + j12_courses + j21_courses + j22_courses) / 4
+    return average_courses >= 31
