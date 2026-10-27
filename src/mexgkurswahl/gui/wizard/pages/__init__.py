@@ -2,6 +2,6 @@
 
 from .selection_page import SelectionPage
 from .summary_page import SummaryPage
-from .welcome_page import WelcomePage
+from .lf_m_page import MLFPage
 
 __all__ = ["WelcomePage", "SelectionPage", "SummaryPage"]

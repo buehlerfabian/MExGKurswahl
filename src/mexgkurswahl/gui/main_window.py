@@ -15,7 +15,7 @@ class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
         self.setWindowTitle("MExG Kurswahl")
-        self.resize(1100, 700)
+        self.resize(1200, 800)
 
         vertical_splitter = QSplitter(Qt.Orientation.Horizontal, self)
         horizontal_splitter = QSplitter(Qt.Orientation.Vertical, self)

@@ -113,3 +113,11 @@ def check_lf_faecher(student_selection: StudentSelection):
         if course[0].fach == "M":
             relevant_courses += 1
     return relevant_courses >= 2
+
+
+def check_anzahl_kurse(student_selection: StudentSelection):
+    """Es müssen mindestens 42 Kurse gewählt sein."""
+    anz = 0
+    for c in student_selection.courses:
+        anz += c[0].kurszahl
+    return (anz >= 42, anz)

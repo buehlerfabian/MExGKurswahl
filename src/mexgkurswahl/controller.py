@@ -1,18 +1,30 @@
+from PySide6.QtCore import QObject, Slot
+
 from . import validator
 from .kursangebot import BASISFAECHER, LEISTUNGSFAECHER
 from .models import StudentSelection
 
 
-class MainController:
+class MainController(QObject):
     def __init__(self, main_window):
         self.main_window = main_window
         self.student_selection = StudentSelection()
 
-        self._create_dummy_student_selection()
-
         self._update_checkpanel()
 
+        self.main_window.wizard.mlf_page.leaving.connect(self.on_lfm_page_leaving)
+
         self.main_window.update_student_selection(self.student_selection)
+
+    @Slot()
+    def on_lfm_page_leaving(self):
+        self.student_selection = StudentSelection()
+        if self.main_window.wizard.mlf_page.is_with_math():
+            self.student_selection.add_course(
+                next((f for f in LEISTUNGSFAECHER if f.fach == "M"), None), exam="s"
+            )
+        self.main_window.update_student_selection(self.student_selection)
+        self._update_checkpanel()
 
     def _update_checkpanel(self):
         self.main_window.clear_checkpanel()
@@ -69,6 +81,11 @@ class MainController:
 
         val = validator.check_sport(self.student_selection)
         self.main_window.add_to_checkpanel("Sport gewählt", is_ok=val)
+
+        val = validator.check_anzahl_kurse(self.student_selection)
+        self.main_window.add_to_checkpanel(
+            f"Mindestens 42 Kurse gewählt (aktuell: {val[1]})", is_ok=val[0]
+        )
 
     def _create_dummy_student_selection(self):
         self.student_selection.add_course(
