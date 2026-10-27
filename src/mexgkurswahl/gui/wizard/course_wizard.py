@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QWidget, QWizard
 
-from .pages import MLFPage, SelectionPage, SummaryPage
+from .pages import LFRestPage, MLFPage
 
 
 class CourseWizard(QWizard):
@@ -13,7 +13,7 @@ class CourseWizard(QWizard):
         self.setOptions(QWizard.WizardOption.NoCancelButton)
 
         self.mlf_page = MLFPage()
-
         self.addPage(self.mlf_page)
-        self.addPage(SelectionPage())
-        self.addPage(SummaryPage())
+
+        self.lf_rest_page = LFRestPage(self)
+        self.addPage(self.lf_rest_page)

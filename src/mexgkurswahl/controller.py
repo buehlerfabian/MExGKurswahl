@@ -23,6 +23,9 @@ class MainController(QObject):
             self.student_selection.add_course(
                 next((f for f in LEISTUNGSFAECHER if f.fach == "M"), None), exam="s"
             )
+            self.main_window.wizard.lf_rest_page.set_math(True)
+        else:
+            self.main_window.wizard.lf_rest_page.set_math(False)
         self.main_window.update_student_selection(self.student_selection)
         self._update_checkpanel()
 
@@ -31,7 +34,7 @@ class MainController(QObject):
 
         val = validator.check_anzahl_leistungsfaecher(self.student_selection)
         self.main_window.add_to_checkpanel(
-            f"Anzahl Leistungsfächer: {val[1]} von 5", is_ok=val[0]
+            f"Anzahl Leistungsfächer: {val[1]} von 3", is_ok=val[0]
         )
 
         val = validator.check_mexg(self.student_selection)
