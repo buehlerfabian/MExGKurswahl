@@ -30,7 +30,7 @@ jobs:
 
       - name: Build executable
         run: |
-          uv run pyinstaller --noconfirm --clean --onefile --name MExGKurswahl --windowed --paths src src/mexgkurswahl/__main__.py
+          uv run pyinstaller --noconfirm --clean --name MExGKurswahl --windowed --paths src src/mexgkurswahl/__main__.py
 
       - name: Upload executable as workflow artifact
         uses: actions/upload-artifact@v7
