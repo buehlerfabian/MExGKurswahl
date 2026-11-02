@@ -32,15 +32,21 @@ jobs:
         run: |
           uv run pyinstaller --noconfirm --clean --name MExGKurswahl --windowed --paths src src/mexgkurswahl/__main__.py
 
-      - name: Upload executable as workflow artifact
+      - name: Upload folder as workflow artifact
         uses: actions/upload-artifact@v7
         with:
-          name: MExGKurswahl-windows
-          path: dist/MExGKurswahl.exe
+          name: MExGKurswahl
+          path: dist/MExGKurswahl/
+
+      - name: Create release archive
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/MExGKurswahl/* -DestinationPath dist/MExGKurswahl.zip
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v3
         with:
-          files: dist/MExGKurswahl.exe
+          files: dist/MExGKurswahl.zip
           generate_release_notes: true
