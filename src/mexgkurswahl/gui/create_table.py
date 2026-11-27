@@ -147,6 +147,12 @@ HTML_TEMPLATE = """<!doctype html>
       font-size: 15px;
     }
 
+    .print-header {
+      margin: 0 0 4mm;
+      font-size: 16pt;
+      font-weight: 700;
+    }
+
     section {
         background-color: #eee;
         padding: 8px;
@@ -174,6 +180,8 @@ HTML_TEMPLATE = """<!doctype html>
 
 <body{{BODY_STYLE_ATTR}}>
   <main>
+    {{PRINT_HEADER}}
+
     <table class="exam" aria-label="Prüfungsfächer"{{EXAM_STYLE_ATTR}}>
       <caption>Prüfungsfächer</caption>
       <colgroup>
@@ -223,14 +231,21 @@ def create_table_html(
     exam_subjects: Sequence[str],
     main_subjects_by_category: Mapping[str, Sequence[str]],
     print_version: bool = False,
+    student_name: str = "",
 ) -> str:
     """Create the full table HTML with dynamic exam and subject rows."""
     exam_rows = _render_exam_rows(exam_subjects)
     main_rows = _render_main_rows(main_subjects_by_category)
+    print_header = ""
     body_style_attr = ""
     exam_style_attr = ""
     main_style_attr = ""
     if print_version:
+        student_name = student_name.strip()
+        if student_name:
+            print_header = (
+                f'    <h1 class="print-header">Kurswahl von {escape(student_name)}</h1>'
+            )
         body_style_attr = ' style="font-size: 13pt;"'
         exam_style_attr = ' style="font-size: 13pt;"'
         main_style_attr = ' style="font-size: 12pt;"'
@@ -326,6 +341,7 @@ def create_table_html(
         HTML_TEMPLATE.replace("{{EXAM_ROWS}}", exam_rows)
         .replace("{{MAIN_ROWS}}", main_rows)
         .replace("{{OPTIONAL_SECTION}}", optional_section)
+        .replace("{{PRINT_HEADER}}", print_header)
         .replace("{{BODY_STYLE_ATTR}}", body_style_attr)
         .replace("{{EXAM_STYLE_ATTR}}", exam_style_attr)
         .replace("{{MAIN_STYLE_ATTR}}", main_style_attr)

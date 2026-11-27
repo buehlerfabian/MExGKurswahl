@@ -2,7 +2,7 @@ import csv
 
 from PySide6.QtCore import QObject, Slot
 from PySide6.QtGui import QTextDocument
-from PySide6.QtPrintSupport import QPrintDialog, QPrinter
+from PySide6.QtPrintSupport import QPrinter
 from PySide6.QtWidgets import (
     QDialog,
     QFileDialog,
@@ -66,7 +66,7 @@ class MainController(QObject):
         )
 
         pdf_button.clicked.connect(
-            lambda: self.on_pdf_clicked("".join(self.name_input.text().split()))
+            lambda: self.on_pdf_clicked(self.name_input.text().strip())
         )
 
         close_button = QPushButton("Beenden")
@@ -77,9 +77,12 @@ class MainController(QObject):
         self.main_window.close()
 
     @Slot()
-    def on_pdf_clicked(self, file_name_proposed):
-        if not file_name_proposed:
+    def on_pdf_clicked(self, student_name):
+        if not student_name:
             file_name_proposed = ""
+        else:
+            file_name_proposed = "".join(student_name.split())
+
         file_name, _ = QFileDialog.getSaveFileName(
             self.main_window,
             "Speichern unter",
@@ -92,7 +95,9 @@ class MainController(QObject):
 
         if file_name:
             document = QTextDocument()
-            html_content = self.main_window.get_table_html(print_version=True)
+            html_content = self.main_window.get_table_html(
+                print_version=True, student_name=student_name
+            )
             document.setHtml(html_content)
 
             printer = QPrinter(QPrinter.ScreenResolution)

@@ -43,7 +43,7 @@ class MainWindow(QMainWindow):
 
         self.setCentralWidget(vertical_splitter)
 
-    def get_table_html(self, print_version=False):
+    def get_table_html(self, print_version=False, student_name=""):
         lf_list = [
             (subject[0].fach,) + subject[0].stdzahl
             for subject in self.studentSelection.courses
@@ -97,6 +97,7 @@ class MainWindow(QMainWindow):
                 "Wahlb.:": wf_list,
             },
             print_version=print_version,
+            student_name=student_name,
         )
         return html
 

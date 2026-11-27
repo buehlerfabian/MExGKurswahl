@@ -48,7 +48,7 @@ BASISFAECHER.append(StudentCourse("Sp", "Sp", "BF", kurszahl=4, stdzahl=(2, 2, 2
 # Wahlfächer
 WAHLFAECHER = [
     StudentCourse(f, "AB3", "WF", kurszahl=4, stdzahl=(2, 2, 2, 2))
-    for f in ["Astro", "Geo"]
+    for f in ["Astro", "GeoWF"]
 ]
 WAHLFAECHER.extend(
     [StudentCourse(f, "AB1", "WF", kurszahl=4, stdzahl=(2, 2, 2, 2)) for f in ["Lit./Th."]]
