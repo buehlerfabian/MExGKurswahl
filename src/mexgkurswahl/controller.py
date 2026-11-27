@@ -95,7 +95,7 @@ class MainController(QObject):
             html_content = self.main_window.get_table_html(print_version=True)
             document.setHtml(html_content)
 
-            printer = QPrinter(QPrinter.HighResolution)
+            printer = QPrinter(QPrinter.ScreenResolution)
             printer.setOutputFormat(QPrinter.PdfFormat)
             printer.setOutputFileName(file_name)
 

@@ -168,12 +168,13 @@ HTML_TEMPLATE = """<!doctype html>
         border-color: #222;
       }
     }
+
   </style>
 </head>
 
-<body>
+<body{{BODY_STYLE_ATTR}}>
   <main>
-    <table class="exam" aria-label="Prüfungsfächer">
+    <table class="exam" aria-label="Prüfungsfächer"{{EXAM_STYLE_ATTR}}>
       <caption>Prüfungsfächer</caption>
       <colgroup>
         <col class="mark">
@@ -184,7 +185,7 @@ HTML_TEMPLATE = """<!doctype html>
       </tbody>
     </table>
 
-    <table class="main" aria-label="Aufgabenfelder und Kursbelegung">
+    <table class="main" aria-label="Aufgabenfelder und Kursbelegung"{{MAIN_STYLE_ATTR}}>
       <colgroup>
         <col class="field">
         <col class="subject">
@@ -226,6 +227,13 @@ def create_table_html(
     """Create the full table HTML with dynamic exam and subject rows."""
     exam_rows = _render_exam_rows(exam_subjects)
     main_rows = _render_main_rows(main_subjects_by_category)
+    body_style_attr = ""
+    exam_style_attr = ""
+    main_style_attr = ""
+    if print_version:
+        body_style_attr = ' style="font-size: 13pt;"'
+        exam_style_attr = ' style="font-size: 13pt;"'
+        main_style_attr = ' style="font-size: 12pt;"'
 
     optional_section = ""
     if not print_version:
@@ -318,6 +326,9 @@ def create_table_html(
         HTML_TEMPLATE.replace("{{EXAM_ROWS}}", exam_rows)
         .replace("{{MAIN_ROWS}}", main_rows)
         .replace("{{OPTIONAL_SECTION}}", optional_section)
+        .replace("{{BODY_STYLE_ATTR}}", body_style_attr)
+        .replace("{{EXAM_STYLE_ATTR}}", exam_style_attr)
+        .replace("{{MAIN_STYLE_ATTR}}", main_style_attr)
     )
 
 
