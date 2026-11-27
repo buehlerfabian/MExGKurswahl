@@ -54,11 +54,10 @@ class MainController(QObject):
         self.name_input.setPlaceholderText("Vorname Nachname")
         layout.addWidget(self.name_input)
         save_button = QPushButton("Speichern")
-        print_button = QPushButton("Drucken")
-        print_button.setEnabled(False)
+        pdf_button = QPushButton("PDF erzeugen")
         horizontal_layout = QHBoxLayout()
         horizontal_layout.addWidget(save_button)
-        horizontal_layout.addWidget(print_button)
+        horizontal_layout.addWidget(pdf_button)
         layout.addLayout(horizontal_layout)
         dialog.setLayout(layout)
 
@@ -66,7 +65,9 @@ class MainController(QObject):
             lambda: self.on_save_clicked("".join(self.name_input.text().split()))
         )
 
-        print_button.clicked.connect(lambda: self.on_print_clicked())
+        pdf_button.clicked.connect(
+            lambda: self.on_pdf_clicked("".join(self.name_input.text().split()))
+        )
 
         close_button = QPushButton("Beenden")
         layout.addWidget(close_button)
@@ -76,16 +77,29 @@ class MainController(QObject):
         self.main_window.close()
 
     @Slot()
-    def on_print_clicked(self):
-        # use system printing dialog to print
-        printer = QPrinter()
-        dialog = QPrintDialog(printer, self.main_window)
-        if dialog.exec() == QDialog.Accepted:
-            # print a html representation of the student selection
-            html_content = self.main_window.get_table_html()
-            doc = QTextDocument()
-            doc.setHtml(html_content)
-            doc.print_(printer)
+    def on_pdf_clicked(self, file_name_proposed):
+        if not file_name_proposed:
+            file_name_proposed = ""
+        file_name, _ = QFileDialog.getSaveFileName(
+            self.main_window,
+            "Speichern unter",
+            "Kurswahl-" + file_name_proposed,
+            "PDF Files (*.pdf)",
+        )
+        # remove possible wrong suffix and add .pdf
+        if file_name and not file_name.endswith(".pdf"):
+            file_name = file_name.rsplit(".", 1)[0] + ".pdf"
+
+        if file_name:
+            document = QTextDocument()
+            html_content = self.main_window.get_table_html(print_version=True)
+            document.setHtml(html_content)
+
+            printer = QPrinter(QPrinter.HighResolution)
+            printer.setOutputFormat(QPrinter.PdfFormat)
+            printer.setOutputFileName(file_name)
+
+            document.print_(printer)
 
     @Slot(str)
     def on_save_clicked(self, file_name_proposed):
