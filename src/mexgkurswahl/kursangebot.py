@@ -55,5 +55,8 @@ WAHLFAECHER = [
     for f in ["Astro", "GeoWF"]
 ]
 WAHLFAECHER.extend(
+    [StudentCourse(f, "AB2", "WF", kurszahl=4, stdzahl=(2, 2, 0, 0)) for f in ["Psy"]]
+)
+WAHLFAECHER.extend(
     [StudentCourse(f, "AB1", "WF", kurszahl=4, stdzahl=(2, 2, 2, 2)) for f in ["Lit./Th."]]
 )
