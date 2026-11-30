@@ -36,9 +36,13 @@ BASISFAECHER.extend(
 BASISFAECHER.extend(
     [
         StudentCourse(f, "AB2", "BF", kurszahl=4, stdzahl=(2, 2, 2, 2))
-        for f in ["G", "Rel", "Eth", "W/T"]
+        for f in ["G", "Rel", "Eth"]
     ]
 )
+
+# 3-stündige Variante von W/T
+BASISFAECHER.extend([StudentCourse("W/T", "AB2", "BF", kurszahl=4, stdzahl=(3, 3, 3, 3))])
+
 BASISFAECHER.extend([StudentCourse("Geo", "AB2", "BF", kurszahl=2, stdzahl=(2, 2, 0, 0))])
 
 BASISFAECHER.extend([StudentCourse("Gk", "AB2", "BF", kurszahl=2, stdzahl=(0, 0, 2, 2))])
